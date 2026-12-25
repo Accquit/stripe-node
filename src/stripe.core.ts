@@ -986,6 +986,11 @@ type StripeConstructorOptions = {
   prevRequestMetrics: any;
 };
 
+export interface StripeEventHandler {
+  (event: 'request', handler: (event: RequestEvent) => void): void;
+  (event: 'response', handler: (event: ResponseEvent) => void): void;
+}
+
 const defaultRequestSenderFactory: RequestSenderFactory = (stripe) =>
   new RequestSender(stripe, StripeResource.MAX_BUFFERED_REQUEST_METRICS);
 
@@ -1024,9 +1029,9 @@ export class Stripe {
 
   // Instance properties
   _appInfo: any;
-  on: any;
-  off: any;
-  once: any;
+  on: StripeEventHandler;
+  off: StripeEventHandler;
+  once: StripeEventHandler;
   VERSION: string;
   // StripeResource: typeof StripeResource;
   webhooks: ReturnType<typeof createWebhooks>;
@@ -2713,6 +2718,7 @@ export declare namespace Stripe {
     StripeStreamResponse,
     RequestEvent,
     ResponseEvent,
+    StripeEventHandler,
     AppInfo,
     FileData,
   };
